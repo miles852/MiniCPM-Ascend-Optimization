@@ -1,0 +1,200 @@
+{
+  "upsample_bilinear2d": {
+    "public_api_only": true
+  },
+  "per_channel_quant_i8": {
+    "public_api_only": true
+  },
+  "i8_gemm": {
+    "public_api_only": true
+  },
+  "silu_and_mul": {
+    "implementations": "all"
+  },
+  "deepseek_moe": {
+    "public_api_only": true
+  },
+  "layer_norm": {
+    "public_api_only": true
+  },
+  "mamba_selective_scan": {
+    "public_api_only": true
+  },
+  "gemm": {
+    "implementations": "all"
+  },
+  "softmax": {
+    "implementations": "all"
+  },
+  "top_k_top_p_sampling_from_logits": {
+    "implementations": "all"
+  },
+  "triu": {
+    "implementations": "all"
+  },
+  "rotary_embedding": {
+    "implementations": "all"
+  },
+  "fused_qk_norm": {
+    "public_api_only": true
+  },
+  "cat": {
+    "implementations": "all"
+  },
+  "w4_marlin_parameters": {
+    "public_api_only": true
+  },
+  "embedding": {
+    "implementations": "all"
+  },
+  "convolution": {
+    "public_api_only": true
+  },
+  "reshape_and_cache_flash": {
+    "implementations": "all"
+  },
+  "cast": {
+    "implementations": "all"
+  },
+  "w4_marlin_repack": {
+    "public_api_only": true
+  },
+  "causal_conv1d": {
+    "public_api_only": true
+  },
+  "flash_attn_with_kvcache": {
+    "implementations": "all"
+  },
+  "mul": {
+    "implementations": "all"
+  },
+  "take": {
+    "public_api_only": true
+  },
+  "add": {
+    "implementations": "all"
+  },
+  "w4_marlin_gemm": {
+    "public_api_only": true
+  },
+  "quick_gelu": {
+    "public_api_only": true
+  },
+  "fused_qk_rms_norm": {
+    "public_api_only": true
+  },
+  "trans_matmul_weight_nz": {
+    "implementations": "all"
+  },
+  "matmul_weight_nz": {
+    "implementations": "all"
+  },
+  "relu": {
+    "implementations": "all"
+  },
+  "upsample_bicubic2d": {
+    "public_api_only": true
+  },
+  "sum": {
+    "public_api_only": true
+  },
+  "pad": {
+    "public_api_only": true
+  },
+  "moe_fused_gate": {
+    "public_api_only": true
+  },
+  "silu": {
+    "implementations": "all"
+  },
+  "flash_attn_varlen_func": {
+    "implementations": "all"
+  },
+  "per_tensor_dequant_i8": {
+    "public_api_only": true
+  },
+  "rms_norm": {
+    "implementations": "all"
+  },
+  "topk_sigmoid": {
+    "public_api_only": true
+  },
+  "fused_add_rms_norm": {
+    "implementations": "all"
+  },
+  "mrope": {
+    "public_api_only": true
+  },
+  "recurrent_gated_delta_rule": {
+    "public_api_only": true
+  },
+  "separate_table_rope": {
+    "implementations": "all"
+  },
+  "per_tensor_quant_i8": {
+    "public_api_only": true
+  },
+  "copy": {
+    "implementations": "all"
+  },
+  "gelu": {
+    "public_api_only": true
+  },
+  "topk_softmax": {
+    "public_api_only": true
+  },
+  "chunk_gated_delta_rule": {
+    "public_api_only": true
+  },
+  "moe_align_block_size": {
+    "public_api_only": true
+  },
+  "moe_fused_dense": {
+    "public_api_only": true
+  },
+  "argmax": {
+    "implementations": "all"
+  },
+  "sigmoid": {
+    "public_api_only": true
+  },
+  "row_l2_normalize": {
+    "implementations": "all"
+  },
+  "fused_gated_delta_net_gating": {
+    "public_api_only": true
+  },
+  "tril": {
+    "implementations": "all"
+  },
+  "fill": {
+    "implementations": "all"
+  },
+  "matmul": {
+    "implementations": "all"
+  },
+  "causal_softmax_infinilm": {
+    "implementations": "all"
+  },
+  "top_k_top_p_sample_infinilm": {
+    "implementations": "all"
+  },
+  "swiglu": {
+    "implementations": "all"
+  },
+  "causal_softmax": {
+    "implementations": "all"
+  },
+  "linear": {
+    "implementations": "all"
+  },
+  "top_k_top_p_sampler": {
+    "implementations": "all"
+  },
+  "scaled_softmax_infinilm": {
+    "implementations": "all"
+  },
+  "scaled_softmax": {
+    "implementations": "all"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "identical_prompts": 14042,
+  "total": 14042,
+  "subjects": 57,
+  "correct": 8350,
+  "baseline_correct": 8350,
+  "unparsed": 303,
+  "accuracy_pct": 59.46446375160234,
+  "abs_diff_pp": 0.0,
+  "passed": true,
+  "changed_predictions": 0,
+  "changed_subject_counts": 0
+}

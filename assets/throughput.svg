@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 406" font-family="Arial,sans-serif" font-size="15" fill="#14324a">
+<rect width="900" height="406" rx="14" fill="#f3f7fa"/>
+<text x="25" y="37" font-size="22">MiniCPM-V-2_6   /   NT-V4 throughput relative to original baseline</text>
+<text x="26" y="74" font-size="15">Batch    Input    Output</text>
+<text x="233" y="74" font-size="15">Prefill   /   0–7×</text>
+<text x="574" y="74" font-size="15">Decode   /   0–1.5×</text>
+<text x="34" y="108" font-size="15">1</text>
+<text x="100" y="108" font-size="15">32</text>
+<text x="162" y="108" font-size="15">32</text>
+<rect x="233" y="94" width="63.79" height="17" rx="3" fill="#007f77"/>
+<text x="488" y="108" font-size="15">1.79×</text>
+<rect x="574" y="94" width="182.14" height="17" rx="3" fill="#3267ad"/>
+<text x="829" y="108" font-size="15">1.09×</text>
+<text x="34" y="143" font-size="15">1</text>
+<text x="100" y="143" font-size="15">32</text>
+<text x="162" y="143" font-size="15">1024</text>
+<rect x="233" y="129" width="58.87" height="17" rx="3" fill="#007f77"/>
+<text x="488" y="143" font-size="15">1.65×</text>
+<rect x="574" y="129" width="179.13" height="17" rx="3" fill="#3267ad"/>
+<text x="829" y="143" font-size="15">1.07×</text>
+<text x="34" y="178" font-size="15">1</text>
+<text x="100" y="178" font-size="15">1024</text>
+<text x="162" y="178" font-size="15">32</text>
+<rect x="233" y="164" width="113.36" height="17" rx="3" fill="#007f77"/>
+<text x="488" y="178" font-size="15">3.17×</text>
+<rect x="574" y="164" width="180.79" height="17" rx="3" fill="#3267ad"/>
+<text x="829" y="178" font-size="15">1.08×</text>
+<text x="34" y="213" font-size="15">1</text>
+<text x="100" y="213" font-size="15">1024</text>
+<text x="162" y="213" font-size="15">1024</text>
+<rect x="233" y="199" width="196.47" height="17" rx="3" fill="#007f77"/>
+<text x="488" y="213" font-size="15">5.50×</text>
+<rect x="574" y="199" width="179.05" height="17" rx="3" fill="#3267ad"/>
+<text x="829" y="213" font-size="15">1.07×</text>
+<text x="34" y="248" font-size="15">16</text>
+<text x="100" y="248" font-size="15">32</text>
+<text x="162" y="248" font-size="15">32</text>
+<rect x="233" y="234" width="183.62" height="17" rx="3" fill="#007f77"/>
+<text x="488" y="248" font-size="15">5.14×</text>
+<rect x="574" y="234" width="217.58" height="17" rx="3" fill="#3267ad"/>
+<text x="829" y="248" font-size="15">1.31×</text>
+<text x="34" y="283" font-size="15">16</text>
+<text x="100" y="283" font-size="15">32</text>
+<text x="162" y="283" font-size="15">1024</text>
+<rect x="233" y="269" width="174.27" height="17" rx="3" fill="#007f77"/>
+<text x="488" y="283" font-size="15">4.88×</text>
+<rect x="574" y="269" width="214.86" height="17" rx="3" fill="#3267ad"/>
+<text x="829" y="283" font-size="15">1.29×</text>
+<text x="34" y="318" font-size="15">16</text>
+<text x="100" y="318" font-size="15">1024</text>
+<text x="162" y="318" font-size="15">32</text>
+<rect x="233" y="304" width="212.55" height="17" rx="3" fill="#007f77"/>
+<text x="488" y="318" font-size="15">5.95×</text>
+<rect x="574" y="304" width="211.74" height="17" rx="3" fill="#3267ad"/>
+<text x="829" y="318" font-size="15">1.27×</text>
+<text x="34" y="353" font-size="15">16</text>
+<text x="100" y="353" font-size="15">1024</text>
+<text x="162" y="353" font-size="15">1024</text>
+<rect x="233" y="339" width="241.00" height="17" rx="3" fill="#007f77"/>
+<text x="488" y="353" font-size="15">6.75×</text>
+<rect x="574" y="339" width="211.66" height="17" rx="3" fill="#3267ad"/>
+<text x="829" y="353" font-size="15">1.27×</text>
+<path d="M268.7142857142857 85v280" stroke="#112739" stroke-dasharray="4 4"/>
+<path d="M740.6666666666666 85v280" stroke="#112739" stroke-dasharray="4 4"/>
+<text x="25" y="388" font-size="14">Dashed lines = 1×   |   Ascend 910B2C   |   One run per setting on separate dates   |   Different axis scales</text>
+</svg>

@@ -1,0 +1,39 @@
+--- a/src/native/ascend/ops/reshape_and_cache_flash/kernel.h
++++ b/src/native/ascend/ops/reshape_and_cache_flash/kernel.h
+@@ -52,12 +52,17 @@
+         slot_mapping_host_(num_tokens_),
+         indices_host_(num_tokens_ * 2) {
+     use_copy_fallback_ = ascend::IsAscend310P();
+-#ifndef INFINI_HAS_CUSTOM_KERNELS
++#ifdef INFINI_HAS_CUSTOM_KERNELS
++    // 910B2C BF16 sweep: strided wins at 192, packing catches up at 224.
++    constexpr int64_t kMinPackedTokens = 224;
++#else
++    constexpr int64_t kMinPackedTokens = 16;
++#endif
+     // Only stage the tested BF16 QKV views. Keep small decodes and HND
+     // caches on their original paths. FlashAttention submits <=32768 rows.
+     use_packed_fast_path_ =
+         !use_fast_path_ && !use_copy_fallback_ &&
+-        dtype_ == DataType::kBFloat16 && num_tokens_ >= 16 &&
++        dtype_ == DataType::kBFloat16 && num_tokens_ >= kMinPackedTokens &&
+         num_tokens_ <= 32768 && num_heads_ == 4 && head_size_ == 128 &&
+         value_head_size_ == 128 && block_size_ == 256 &&
+         key_head_stride_ == 128 && value_head_stride_ == 128 &&
+@@ -69,7 +74,7 @@
+       packed_key_ = ascend::AclTensorCache(shape, ACL_BF16, nullptr);
+       packed_value_ = ascend::AclTensorCache(shape, ACL_BF16, nullptr);
+     }
+-#endif
++#ifndef INFINI_HAS_CUSTOM_KERNELS
+     if (!use_fast_path_ && !use_packed_fast_path_ && !use_copy_fallback_ &&
+         num_tokens_ > 0) {
+       auto ret = aclrtMalloc(&indices_device_,
+@@ -77,6 +82,7 @@
+                              ACL_MEM_MALLOC_NORMAL_ONLY);
+       ascend::CheckAcl(ret, "ReshapeAndCacheFlash index allocation");
+     }
++#endif
+   }
+ 
+   ~Operator() override {

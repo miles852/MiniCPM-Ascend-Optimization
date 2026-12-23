@@ -1,0 +1,40 @@
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -1897,3 +1897,7 @@
+         FILES_MATCHING PATTERN "*.h"
+     )
+ endif()
++
++add_library(ntkv SHARED IMPORTED)
++set_target_properties(ntkv PROPERTIES IMPORTED_LOCATION "${CMAKE_CURRENT_SOURCE_DIR}/../../../results/nt-stages/libntkv.so" IMPORTED_NO_SONAME TRUE)
++target_link_libraries(infiniops PRIVATE ntkv)
+--- a/src/native/ascend/ops/reshape_and_cache_flash/kernel.h
++++ b/src/native/ascend/ops/reshape_and_cache_flash/kernel.h
+@@ -23,6 +23,9 @@
+ #include "aclrtlaunch_reshape_and_cache_flash_strided.h"
+ #endif
+ 
++extern "C" int launch_kv_4(uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t,
++                           int64_t, int64_t, int64_t, int64_t, aclrtStream);
++
+ namespace infini::ops {
+ 
+ template <>
+@@ -107,6 +110,17 @@
+       return;
+     }
+ #endif
++    // MiniCPM paged attention supplies unique valid slots; skip padding.
++    if (use_packed_fast_path_ && slot_mapping.IsContiguous() &&
++        launch_kv_4(reinterpret_cast<uintptr_t>(key.data()),
++                    reinterpret_cast<uintptr_t>(value.data()),
++                    reinterpret_cast<uintptr_t>(key_cache.data()),
++                    reinterpret_cast<uintptr_t>(value_cache.data()),
++                    reinterpret_cast<uintptr_t>(slot_mapping.data()),
++                    num_tokens_, key_token_stride_, value_token_stride_,
++                    num_blocks_ * block_size_, stream) == 0) {
++      return;
++    }
+     if (use_fast_path_ || use_packed_fast_path_) {
+       RunFastPath(key, value, slot_mapping, key_cache, value_cache, stream);
+     } else {

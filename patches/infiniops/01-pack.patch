@@ -1,0 +1,95 @@
+diff --git a/src/native/ascend/ops/reshape_and_cache_flash/kernel.h b/src/native/ascend/ops/reshape_and_cache_flash/kernel.h
+index 092ad03..978fa2a 100644
+--- a/src/native/ascend/ops/reshape_and_cache_flash/kernel.h
++++ b/src/native/ascend/ops/reshape_and_cache_flash/kernel.h
+@@ -9,6 +9,7 @@
+ 
+ #include "acl/acl.h"
+ #include "aclnn/aclnn_base.h"
++#include "aclnn_copy.h"
+ #include "aclnnop/aclnn_scatter_nd_update.h"
+ #include "aclnnop/aclnn_scatter_pa_kv_cache.h"
+ #include "base/reshape_and_cache_flash.h"
+@@ -51,7 +52,26 @@ class Operator<ReshapeAndCacheFlash, Device::Type::kAscend>
+         slot_mapping_host_(num_tokens_),
+         indices_host_(num_tokens_ * 2) {
+     use_copy_fallback_ = ascend::IsAscend310P();
+-    if (!use_fast_path_ && !use_copy_fallback_ && num_tokens_ > 0) {
++#ifndef INFINI_HAS_CUSTOM_KERNELS
++    // Only stage the tested BF16 QKV views. Keep small decodes and HND
++    // caches on their original paths. FlashAttention submits <=32768 rows.
++    use_packed_fast_path_ =
++        !use_fast_path_ && !use_copy_fallback_ &&
++        dtype_ == DataType::kBFloat16 && num_tokens_ >= 16 &&
++        num_tokens_ <= 32768 && num_heads_ == 4 && head_size_ == 128 &&
++        value_head_size_ == 128 && block_size_ == 256 &&
++        key_head_stride_ == 128 && value_head_stride_ == 128 &&
++        key_token_stride_ >= 512 && value_token_stride_ >= 512 &&
++        key.stride(2) == 1 && value.stride(2) == 1 &&
++        key_cache.IsContiguous() && value_cache.IsContiguous();
++    if (use_packed_fast_path_) {
++      const std::vector<int64_t> shape{static_cast<int64_t>(num_tokens_), 4, 128};
++      packed_key_ = ascend::AclTensorCache(shape, ACL_BF16, nullptr);
++      packed_value_ = ascend::AclTensorCache(shape, ACL_BF16, nullptr);
++    }
++#endif
++    if (!use_fast_path_ && !use_packed_fast_path_ && !use_copy_fallback_ &&
++        num_tokens_ > 0) {
+       auto ret = aclrtMalloc(&indices_device_,
+                              indices_host_.size() * sizeof(indices_host_[0]),
+                              ACL_MEM_MALLOC_NORMAL_ONLY);
+@@ -81,7 +101,7 @@ class Operator<ReshapeAndCacheFlash, Device::Type::kAscend>
+       return;
+     }
+ #endif
+-    if (use_fast_path_) {
++    if (use_fast_path_ || use_packed_fast_path_) {
+       RunFastPath(key, value, slot_mapping, key_cache, value_cache, stream);
+     } else {
+ #ifdef INFINI_HAS_CUSTOM_KERNELS
+@@ -101,11 +121,35 @@ class Operator<ReshapeAndCacheFlash, Device::Type::kAscend>
+                   tensor.device(), tensor.strides()};
+   }
+ 
++  static void CopyTensor(aclTensor* dst, const aclTensor* src,
++                         aclrtStream stream) {
++    aclOpExecutor* executor = nullptr;
++    uint64_t bytes = 0;
++    auto ret = aclnnInplaceCopyGetWorkspaceSize(dst, src, &bytes, &executor);
++    ascend::CheckAcl(ret, "KV pack copy workspace");
++    auto& arena = ascend::GetWorkspacePool().Ensure(stream, bytes);
++    ret = aclnnInplaceCopy(arena.buf, bytes, executor, stream);
++    ascend::CheckAcl(ret, "KV pack copy");
++  }
++
+   void RunFastPath(const Tensor key, const Tensor value,
+                    const Tensor slot_mapping, Tensor key_cache,
+                    Tensor value_cache, aclrtStream stream) const {
+     auto t_key = fast_key_cache_.get(const_cast<void*>(key.data()));
+     auto t_value = fast_value_cache_.get(const_cast<void*>(value.data()));
++    if (use_packed_fast_path_) {
++      // Stage both tensors on the same stream, outside ACLNN scratch space.
++      // Each BF16 row is 1024 bytes, so the second buffer stays aligned.
++      const auto bytes = num_tokens_ * num_heads_ * head_size_ * element_size_;
++      auto& packed = ascend::GetWorkspacePool().Ensure(
++          stream, 2 * bytes, "reshape_and_cache_flash_packed");
++      auto* k = packed_key_.get(packed.buf);
++      auto* v = packed_value_.get(static_cast<uint8_t*>(packed.buf) + bytes);
++      CopyTensor(k, t_key, stream);
++      CopyTensor(v, t_value, stream);
++      t_key = k;
++      t_value = v;
++    }
+     auto t_slot_mapping =
+         slot_mapping_cache_.get(const_cast<void*>(slot_mapping.data()));
+     auto t_key_cache = key_cache_cache_.get(key_cache.data());
+@@ -276,6 +320,9 @@ class Operator<ReshapeAndCacheFlash, Device::Type::kAscend>
+     ascend::CheckAcl(ret, "ReshapeAndCacheFlash fallback execution");
+   }
+ 
++  bool use_packed_fast_path_{false};
++  mutable ascend::AclTensorCache packed_key_;
++  mutable ascend::AclTensorCache packed_value_;
+   bool use_fast_path_{false};
+   bool use_copy_fallback_{false};
+   std::size_t num_blocks_{0};

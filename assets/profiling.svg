@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 454" font-family="Arial, sans-serif"><title>msprof   /   KV write tasks during prefill</title>
+<rect x="0" y="0" width="1000" height="454" rx="16" fill="#f3f7fb"/>
+<text x="32" y="42" font-size="25" fill="#102c45" font-weight="700" text-anchor="start">msprof   /   KV write tasks during prefill</text>
+<text x="32" y="70" font-size="16" fill="#466078" font-weight="400" text-anchor="start">Batch 16   •   1,024 input tokens   •   32 output tokens   •   28 layers   •   warm-up excluded</text>
+<text x="32" y="113" font-size="14" fill="#466078" font-weight="700" text-anchor="start">VERSION  /  OPERATION</text>
+<text x="421" y="113" font-size="14" fill="#466078" font-weight="700" text-anchor="end">CALLS</text>
+<text x="465" y="113" font-size="14" fill="#466078" font-weight="700" text-anchor="start">CUMULATIVE DEVICE TIME   /   ms</text>
+<text x="32" y="153" font-size="17" fill="#466078" font-weight="700" text-anchor="start">V0   ScatterNdUpdate</text>
+<text x="421" y="153" font-size="17" fill="#102c45" font-weight="400" text-anchor="end">917,504</text>
+<rect x="465" y="137" width="380" height="18" rx="4" fill="#dfe8f1"/>
+<rect x="465" y="137" width="346.0301531885714" height="18" rx="4" fill="#466078"/>
+<text x="966" y="153" font-size="17" fill="#466078" font-weight="700" text-anchor="end">3,187.120</text>
+<text x="32" y="247" font-size="17" fill="#315faf" font-weight="700" text-anchor="start">V1   Pack + ScatterPaKvCache</text>
+<text x="421" y="247" font-size="17" fill="#102c45" font-weight="400" text-anchor="end">84</text>
+<rect x="465" y="231" width="380" height="18" rx="4" fill="#dfe8f1"/>
+<rect x="465" y="231" width="44.312962799999994" height="18" rx="4" fill="#315faf"/>
+<text x="966" y="247" font-size="17" fill="#315faf" font-weight="700" text-anchor="end">5.831</text>
+<text x="32" y="302" font-size="17" fill="#315faf" font-weight="700" text-anchor="start">V2   Strided write</text>
+<text x="421" y="302" font-size="17" fill="#102c45" font-weight="400" text-anchor="end">112</text>
+<rect x="465" y="286" width="380" height="18" rx="4" fill="#dfe8f1"/>
+<rect x="465" y="286" width="328.88295479999994" height="18" rx="4" fill="#315faf"/>
+<text x="966" y="302" font-size="17" fill="#315faf" font-weight="700" text-anchor="end">43.274</text>
+<text x="32" y="357" font-size="17" fill="#00796c" font-weight="700" text-anchor="start">NT-V4   Fused write</text>
+<text x="421" y="357" font-size="17" fill="#102c45" font-weight="400" text-anchor="end">28</text>
+<rect x="465" y="341" width="380" height="18" rx="4" fill="#dfe8f1"/>
+<rect x="465" y="341" width="40.5195216" height="18" rx="4" fill="#00796c"/>
+<text x="966" y="357" font-size="17" fill="#00796c" font-weight="700" text-anchor="end">5.332</text>
+<text x="465" y="179" font-size="14" fill="#466078" font-weight="400" text-anchor="start">0–3,500 ms</text>
+<text x="465" y="213" font-size="14" fill="#315faf" font-weight="700" text-anchor="start">Zoomed scale   /   0–50 ms</text>
+<text x="32" y="411" font-size="16" fill="#466078" font-weight="400" text-anchor="start">Separate linear scales for baseline and optimized runs. Values sum selected KV tasks only.</text>
+<text x="32" y="434" font-size="15" fill="#466078" font-weight="400" text-anchor="start">Stage boundaries inferred from embedding calls. Host waiting and other operators are excluded.</text>
+</svg>
